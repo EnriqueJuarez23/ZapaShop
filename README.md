@@ -1,98 +1,82 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+k👟 ZapaShop
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Aplicación web full-stack de tienda de calzado y sneakers desarrollada con NestJS, Handlebars (.hbs), Tailwind CSS, SweetAlert2 y JavaScript en el frontend. Incluye experiencia de compra completa, panel de administración, control dinámico de temáticas visuales, autenticación reforzada y asistente de soporte.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+✨ Características principales
 
-## Description
+Catálogo y compra: Exploración de modelos con filtrado por categoría y búsqueda, selección de talla, control de stock en tiempo real, carrito persistente (localStorage), opciones de envío a domicilio o retiro en sucursal e historial de pedidos.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Panel de administración (/admin): Gestión de inventario (crear, editar, activar/desactivar y eliminar productos), seguimiento de estatus de pedidos y control global de temáticas.
 
-## Project setup
+Temáticas dinámicas: Alternancia entre modo Normal / Oscuro, Halloween y Navidad sincronizada con el servidor para todos los dispositivos.
 
-```bash
-$ npm install
-```
+Seguridad y autenticación:
 
-## Compile and run the project
+Inicio de sesión y registro por correo electrónico y contraseña.
 
-```bash
-# development
-$ npm run start
+CAPTCHA visual en ventana emergente (SweetAlert2) utilizando imágenes locales servidas desde /public/img/captcha/ (seleccionar 2 imágenes de la categoría solicitada, con botón de refresco y contador en vivo).
 
-# watch mode
-$ npm run start:dev
+Verificación de cuenta por código de 6 dígitos al correo electrónico.
 
-# production mode
-$ npm run start:prod
-```
+Autenticación Multifactor (MFA), bloqueo ante intentos fallidos y cierre automático de sesión por inactividad.
 
-## Run tests
+Asistente virtual (Chatbot): Soporte integrado con consulta de pedidos, información de sucursales/cambios/envíos y derivación a asesor.
 
-```bash
-# unit tests
-$ npm run test
+Accesibilidad: Módulo dedicado (/accesibilidad.js) para ajustes visuales y de navegación.
 
-# e2e tests
-$ npm run test:e2e
+🛠️ Tecnologías utilizadas
 
-# test coverage
-$ npm run test:cov
-```
+Backend: Node.js, NestJS, TypeScript
 
-## Deployment
+Frontend: Handlebars (.hbs), HTML5, CSS3, JavaScript (Vanilla), Tailwind CSS, SweetAlert2, Lucide Icons
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Assets estáticos: Imágenes locales en public/img/ y public/img/captcha/
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+📁 Estructura general del proyecto
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+├── public/
+│   ├── app.js              # Lógica de catálogo, carrito, auth, CAPTCHA modal, temas y chatbot
+│   ├── accesibilidad.js    # Utilidades de accesibilidad
+│   └── img/
+│       └── captcha/        # Imágenes locales para los retos visuales del CAPTCHA
+├── src/                    # Módulos, controladores y servicios de NestJS
+├── views/                  # Plantillas Handlebars (.hbs), incluyendo perfil.hbs y admin.hbs
+└── package.json
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 
-## Resources
+🚀 Instalación y ejecución
 
-Check out a few resources that may come in handy when working with NestJS:
+Clona el repositorio e instala las dependencias:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+npm install
 
-## Support
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Ejecuta el servidor en modo desarrollo:
 
-## Stay in touch
+npm run start:dev
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## License
+Abre la aplicación en tu navegador:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+http://localhost:3000
+
+
+📜 Scripts disponibles
+
+# Desarrollo con recarga automática
+npm run start:dev
+
+# Compilar para producción
+npm run build
+
+# Ejecutar en producción
+npm run start:prod
+
+# Pruebas unitarias y e2e
+npm run test
+npm run test:e2e
+
+
+📄 Licencia
+
+Este proyecto utiliza la licencia MIT.
