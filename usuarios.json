@@ -9,7 +9,11 @@
     "id": 1792985689204,
     "nombre": "Administrador Enrique",
     "email": "enriquea@zapashop.com",
-    "password": "AdminE"
+    "password": "AdminE",
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "codigoMFA": "302984",
+    "mfaExpiraEn": 1795922189715
   },
   {
     "id": 1795419005865,
@@ -23,6 +27,82 @@
     "codigoMFA": null,
     "mfaExpiraEn": null,
     "intentosFallidos": 0,
-    "bloqueadoHasta": null
+    "bloqueadoHasta": null,
+    "ultimoAcceso": 1795997951932
+  },
+  {
+    "id": 1795921083778,
+    "nombre": "Administrador Armando",
+    "email": "armandoa@zapashop.com",
+    "password": "AdminA",
+    "rol": "admin",
+    "verificado": true,
+    "codigoVerificacion": null,
+    "mfaHabilitado": false,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "ultimoAcceso": 1795998583822
+  },
+  {
+    "id": 1795922628123,
+    "nombre": "Administrador AEJO",
+    "email": "admin@zapashop.com",
+    "password": "df563743efeacad4a9553a7c9191726b:752c62de1e4dfa1491ace1cd494bfff1faa435d0bdbdd1bf9b11d41e5b22b3836177f8662ad20f02f54dc91a3fda8e3415649b0323c7071dab20bc956c8e434b",
+    "rol": "admin",
+    "verificado": false,
+    "codigoVerificacion": "818303",
+    "mfaHabilitado": true,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": 1795989209201,
+    "ultimoAcceso": null
+  },
+  {
+    "id": 1795930554086,
+    "nombre": "MaximilianoJuarez",
+    "email": "juarezolivares1990@gmail.com",
+    "password": "ff53112172525052018ee1a1e210a107:c736364cf89b967e997fbc322992ecbdfbd94a02e1b7dbc38d1eb8e7fc797d3e37e3ce9abddef3ef307b30ee2d90ef8b3b1e7b3f923235152abbe0c1fd515338",
+    "rol": "cliente",
+    "verificado": false,
+    "codigoVerificacion": "614186",
+    "mfaHabilitado": true,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "ultimoAcceso": null
+  },
+  {
+    "id": 1795930663512,
+    "nombre": "OsvaldoJuarez",
+    "email": "juarezefren15@gmail.com",
+    "password": "617a30de2626f33d3f4f3d4d6b5109c8:92fe4fa25fd5505e852829df578890dd2b1576776edc75aa5a3680285992f48a22fdbdac91048cd5a96487e0ff4fb8f7e4a7c1dba9ab5224e9dbaaad07b68579",
+    "rol": "cliente",
+    "verificado": true,
+    "codigoVerificacion": null,
+    "mfaHabilitado": true,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "ultimoAcceso": 1795930773936
+  },
+  {
+    "id": 1795985822291,
+    "nombre": "Institucional Enrique",
+    "email": "l231080266@iztapalapa.tecnm.mx",
+    "password": "4138c599c271274b7cd2092b1fe61cea:55acae748a3d303f30a2cee5edc5c201bcb369170d3e94a2455f367335d5316221297340ea8a36b3c0cb8d2bb823c2c5740cc2c8ea588afe5911a5bd975f8319",
+    "rol": "cliente",
+    "verificado": true,
+    "codigoVerificacion": null,
+    "mfaHabilitado": true,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "ultimoAcceso": 1795985938699
   }
 ]

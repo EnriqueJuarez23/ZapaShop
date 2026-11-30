@@ -669,8 +669,8 @@ async function solicitarCodigoVerificacion(email, codigoDemo, mensaje) {
     if (typeof Swal !== 'undefined') {
         const result = await Swal.fire({
             title: 'Verificación de cuenta',
-            html: `<p class="text-sm text-slate-600 mb-2">${mensaje}</p>
-                   <p class="text-xs text-blue-600 font-bold">Código demo: <code>${codigoDemo}</code></p>`,
+		html: `<p class="text-sm text-slate-600 mb-2">${mensaje}</p>
+                       <p class="text-xs text-slate-500">Revisa tu bandeja de entrada o spam para ver el código de 6 dígitos.</p>`,
             input: 'text',
             inputLabel: 'Ingresa el código de 6 dígitos',
             inputPlaceholder: '123456',
@@ -714,8 +714,8 @@ async function solicitarCodigoMFA(email, codigoMFADemo, mensaje) {
     if (typeof Swal !== 'undefined') {
         const result = await Swal.fire({
             title: 'Autenticación Multifactor (MFA)',
-            html: `<p class="text-sm text-slate-600 mb-2">${mensaje}</p>
-                   <p class="text-xs text-fuchsia-600 font-bold">Código MFA demo: <code>${codigoMFADemo}</code></p>`,
+		html: `<p class="text-sm text-slate-600 mb-2">${mensaje}</p>
+		       <p class="text-xs text-slate-500">Revisa tu bandeja de entrada o spam para ver el código de 6 dígitos.</p>`,
             input: 'text',
             inputLabel: 'Ingresa el código MFA de 6 dígitos',
             inputPlaceholder: '000000',
@@ -754,6 +754,171 @@ async function solicitarCodigoMFA(email, codigoMFADemo, mensaje) {
     }
 }
 
+
+// =======================================================
+// --- CAPTCHA VISUAL EN MODAL EMERGENTE (SWEETALERT2) ---
+// =======================================================
+
+const BANCOS_VISUALES = [
+    {
+        categoria: 'Tenis',
+        retoId: 'SNEAKERS',
+        correctos: [
+            { id: 'snk1', img: '/img/captcha/tenis.webp' },
+            { id: 'snk2', img: '/img/captcha/tenis-2.webp' },
+            { id: 'snk3', img: '/img/captcha/tenis-3.webp' }
+        ],
+        distractores: [
+            { id: 'bot1', img: '/img/captcha/botas-1.webp' },
+            { id: 'bot2', img: '/img/captcha/botas-2.webp' },
+            { id: 'acc1', img: '/img/captcha/accesorio.jpeg' },
+            { id: 'acc2', img: '/img/captcha/anillo.webp' },
+            { id: 'acc3', img: '/img/captcha/reloj.avif' }
+        ]
+    },
+    {
+        categoria: 'Botas',
+        retoId: 'BOTAS',
+        correctos: [
+            { id: 'bot1', img: '/img/captcha/botas-1.webp' },
+            { id: 'bot2', img: '/img/captcha/botas-2.webp' },
+            { id: 'bot3', img: '/img/captcha/botas-3.jpeg' }
+        ],
+        distractores: [
+            { id: 'snk1', img: '/img/captcha/tenis.webp' },
+            { id: 'snk2', img: '/img/captcha/tenis-2.webp' },
+            { id: 'acc1', img: '/img/captcha/accesorio.jpeg' },
+            { id: 'acc2', img: '/img/captcha/anillo-2.avif' },
+            { id: 'acc3', img: '/img/captcha/reloj-2.avif' }
+        ]
+    }
+];
+
+function mezclarArray(arr) {
+    const copia = [...arr];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
+function construirRetoCaptcha() {
+    const banco = BANCOS_VISUALES[Math.floor(Math.random() * BANCOS_VISUALES.length)];
+    const elegidosCorrectos = mezclarArray(banco.correctos).slice(0, 2);
+    const elegidosDistractores = mezclarArray(banco.distractores).slice(0, 4);
+    const opciones = mezclarArray([...elegidosCorrectos, ...elegidosDistractores]);
+
+    return {
+        retoId: banco.retoId,
+        categoria: banco.categoria,
+        idsCorrectos: elegidosCorrectos.map(x => x.id),
+        opciones
+    };
+}
+
+function abrirModalCaptcha(tituloAccion = 'Verificación de seguridad') {
+    if (typeof Swal === 'undefined') {
+        const reto = construirRetoCaptcha();
+        return Promise.resolve({
+            captchaRetoId: reto.retoId,
+            captchaSeleccion: reto.idsCorrectos
+        });
+    }
+
+    let retoActual = construirRetoCaptcha();
+    let seleccionSet = new Set();
+
+    const renderContenido = () => {
+        const rotaciones = ['-rotate-1', 'rotate-1', '-rotate-2', 'rotate-2', 'rotate-0', '-rotate-1'];
+        const itemsHtml = retoActual.opciones.map((op, idx) => {
+            const rot = rotaciones[idx % rotaciones.length];
+            const marcada = seleccionSet.has(op.id) ? 'is-selected' : '';
+            return `
+                <button type="button" data-swal-captcha-id="${op.id}" class="swal-captcha-btn ${marcada}">
+                    <img src="${op.img}" alt="Opción del CAPTCHA"
+                        class="w-full h-full object-contain rounded-lg ${rot} pointer-events-none select-none">
+                </button>
+            `;
+        }).join('');
+
+        return `
+            <div class="text-left">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-black uppercase tracking-wider text-fuchsia-400">
+                        Selecciona ${retoActual.categoria} (2)
+                    </span>
+                    <button type="button" id="swalBtnCambiarCaptcha"
+                        class="text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded-lg cursor-pointer">
+                        ↻ Cambiar
+                    </button>
+                </div>
+                <div id="swalCaptchaGrid" class="swal-captcha-grid">
+                    ${itemsHtml}
+                </div>
+            </div>
+        `;
+    };
+
+    return Swal.fire({
+        title: tituloAccion,
+        html: renderContenido(),
+        showCancelButton: true,
+        confirmButtonText: 'Validar y continuar',
+        cancelButtonText: 'Cancelar',
+        focusConfirm: false,
+        didOpen: (popup) => {
+            const vincularEventos = () => {
+                popup.querySelectorAll('[data-swal-captcha-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-swal-captcha-id');
+                        if (seleccionSet.has(id)) {
+                            seleccionSet.delete(id);
+                            btn.classList.remove('is-selected');
+                        } else {
+                            seleccionSet.add(id);
+                            btn.classList.add('is-selected');
+                        }
+                    });
+                });
+
+                const btnCambiar = popup.querySelector('#swalBtnCambiarCaptcha');
+                if (btnCambiar) {
+                    btnCambiar.addEventListener('click', () => {
+                        retoActual = construirRetoCaptcha();
+                        seleccionSet = new Set();
+                        const htmlContainer = popup.querySelector('.swal2-html-container');
+                        if (htmlContainer) {
+                            htmlContainer.innerHTML = renderContenido();
+                            vincularEventos();
+                        }
+                    });
+                }
+            };
+            vincularEventos();
+        },
+        preConfirm: () => {
+            const sel = Array.from(seleccionSet);
+            const esValido =
+                sel.length === retoActual.idsCorrectos.length &&
+                retoActual.idsCorrectos.every(id => seleccionSet.has(id));
+
+            if (!esValido) {
+                Swal.showValidationMessage('Selecciona exactamente las 2 imágenes solicitadas.');
+                return false;
+            }
+
+            return {
+                captchaRetoId: retoActual.retoId,
+                captchaSeleccion: sel
+            };
+        }
+    }).then(result => {
+        if (!result.isConfirmed || !result.value) return null;
+        return result.value;
+    });
+}
+
 const formRegistro = document.getElementById('formRegistro');
 if (formRegistro) {
     formRegistro.addEventListener('submit', async (e) => {
@@ -762,16 +927,23 @@ if (formRegistro) {
         const email = document.getElementById('regEmail').value.trim().toLowerCase();
         const password = document.getElementById('regPass').value;
 
+        const captcha = await abrirModalCaptcha('Completa el CAPTCHA para registrarte');
+        if (!captcha) return;
+
         try {
             const res = await fetch('/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nombre, email, password })
+                body: JSON.stringify({ nombre, email, password, ...captcha })
             });
             const data = await res.json();
 
             if (data.success && data.requiereVerificacion) {
-                await solicitarCodigoVerificacion(email, data.codigoDemo, data.message);
+                await solicitarCodigoVerificacion(
+                    email,
+                    data.codigoDemo,
+                    data.message || 'CAPTCHA correcto. Te enviamos un código de verificación a tu correo.'
+                );
             } else if (data.success) {
                 if (typeof Swal !== 'undefined') {
                     Swal.fire({ title: '¡Cuenta creada!', text: 'Ya puedes iniciar sesión.', icon: 'success', confirmButtonColor: '#0f172a' }).then(() => window.location.reload());
@@ -799,11 +971,14 @@ if (formLogin) {
         const email = document.getElementById('loginUser').value.trim().toLowerCase();
         const password = document.getElementById('loginPass').value;
 
+        const captcha = await abrirModalCaptcha('Completa el CAPTCHA para iniciar sesión');
+        if (!captcha) return;
+
         try {
             const res = await fetch('/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ email, password, ...captcha })
             });
             const data = await res.json();
 
@@ -836,6 +1011,8 @@ if (formLogin) {
     });
 }
 
+
+///botones
 const btnTabLogin = document.getElementById('btnTabLogin');
 const btnTabRegistro = document.getElementById('btnTabRegistro');
 if (btnTabLogin && btnTabRegistro) {
@@ -1433,25 +1610,78 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =======================================================
-// --- CONTROL ADMINISTRABLE DE TEMÁTICA HALLOWEEN ---
+// --- CONTROL ADMINISTRABLE DE TEMÁTICAS (HALLOWEEN / NAVIDAD) ---
 // =======================================================
+function obtenerEmailAdminActual() {
+    try {
+        const raw = localStorage.getItem('usuario_logueado');
+        if (!raw) return '';
+        const u = JSON.parse(raw);
+        return String(u?.email || '').trim().toLowerCase();
+    } catch {
+        return '';
+    }
+}
+
+function aplicarTemasVisuales(halloweenActivo, navidadActivo) {
+    document.body.classList.toggle('halloween-mode', Boolean(halloweenActivo));
+    document.body.classList.toggle('christmas-mode', Boolean(navidadActivo));
+
+    const btnH = document.getElementById('btnSwitchHalloween');
+    if (btnH) {
+        if (halloweenActivo) {
+            btnH.className = "px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-orange-600 text-white shadow-lg shadow-orange-600/30";
+            btnH.innerHTML = "🎃 MODO HALLOWEEN: ACTIVADO";
+        } else {
+            btnH.className = "px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-slate-100 text-slate-600 hover:bg-orange-500 hover:text-white shadow-sm";
+            btnH.innerHTML = "🎃 MODO HALLOWEEN: DESACTIVADO";
+        }
+    }
+
+    const btnN = document.getElementById('btnSwitchNavidad');
+    if (btnN) {
+        if (navidadActivo) {
+            btnN.className = "px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-emerald-600 text-white shadow-lg shadow-emerald-600/30";
+            btnN.innerHTML = "🎄 MODO NAVIDAD: ACTIVADO";
+        } else {
+            btnN.className = "px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-slate-100 text-slate-600 hover:bg-emerald-600 hover:text-white shadow-sm";
+            btnN.innerHTML = "🎄 MODO NAVIDAD: DESACTIVADO";
+        }
+    }
+}
+
+async function sincronizarTemasDesdeServidor() {
+    try {
+        const [resH, resN] = await Promise.all([
+            fetch('/api/tema-halloween').then(r => r.json()),
+            fetch('/api/tema-navidad').then(r => r.json())
+        ]);
+        const hActivo = Boolean(resH?.activo);
+        const nActivo = Boolean(resN?.activo);
+        aplicarTemasVisuales(hActivo, nActivo);
+    } catch (e) {
+        console.error("No se pudo obtener el estado de temáticas del servidor", e);
+    }
+}
+
 async function toggleHalloweenAdmin() {
     const btn = document.getElementById('btnSwitchHalloween');
-    if (!btn) return;
+    const estaDesactivado = btn ? btn.innerText.includes("DESACTIVADO") : !document.body.classList.contains('halloween-mode');
+    const nuevoEstado = Boolean(estaDesactivado);
+    const email = obtenerEmailAdminActual();
 
-    // Verificamos de forma segura si el botón actualmente contiene la palabra DESACTIVADO
-    const estaDesactivado = btn.innerText.includes("DESACTIVADO");
-    const nuevoEstado = estaDesactivado; // Si está desactivado, el nuevo estado será true (activar)
-    
     try {
-        await fetch('/api/config/halloween', {
+        const res = await fetch('/api/tema-halloween', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ activo: nuevoEstado })
+            body: JSON.stringify({ activo: nuevoEstado, email })
         });
-
-        aplicarTemaHalloween(nuevoEstado);
-        actualizarBotonAdminHalloween(nuevoEstado);
+        const data = await res.json();
+        if (!data.success) {
+            if (typeof Swal !== 'undefined') Swal.fire({ title: 'Aviso', text: data.message, icon: 'warning' });
+            return;
+        }
+        await sincronizarTemasDesdeServidor();
 
         if (typeof Swal !== 'undefined') {
             Swal.fire({
@@ -1465,55 +1695,49 @@ async function toggleHalloweenAdmin() {
             });
         }
     } catch (e) {
-        console.error("Error al sincronizar con el servidor", e);
+        console.error("Error al sincronizar Halloween con el servidor", e);
     }
 }
 
-function aplicarTemaHalloween(activo) {
-    if (activo) {
-        document.body.classList.add('halloween-mode');
-    } else {
-        document.body.classList.remove('halloween-mode');
-    }
-}
+async function toggleNavidadAdmin() {
+    const btn = document.getElementById('btnSwitchNavidad');
+    const estaDesactivado = btn ? btn.innerText.includes("DESACTIVADO") : !document.body.classList.contains('christmas-mode');
+    const nuevoEstado = Boolean(estaDesactivado);
+    const email = obtenerEmailAdminActual();
 
-function actualizarBotonAdminHalloween(activo) {
-    const btn = document.getElementById('btnSwitchHalloween');
-    if (!btn) return;
-
-    if (activo) {
-        btn.className = "px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-orange-600 text-white shadow-lg shadow-orange-600/30";
-        btn.innerHTML = "🎃 MODO HALLOWEEN: ACTIVADO";
-    } else {
-        btn.className = "px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer bg-slate-100 text-slate-600 hover:bg-orange-500 hover:text-white shadow-sm";
-        btn.innerHTML = "🎃 MODO HALLOWEEN: DESACTIVADO";
-    }
-}
-
-// Verificar el estado de la temática al cargar cualquier página
-
-document.addEventListener('DOMContentLoaded', async () => {
     try {
-        const respuesta = await fetch('/api/config/halloween');
-        const datos = await respuesta.json();
-        
-        aplicarTemaHalloween(datos.halloween);
-        actualizarBotonAdminHalloween(datos.halloween);
+        const res = await fetch('/api/tema-navidad', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ activo: nuevoEstado, email })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            if (typeof Swal !== 'undefined') Swal.fire({ title: 'Aviso', text: data.message, icon: 'warning' });
+            return;
+        }
+        await sincronizarTemasDesdeServidor();
+
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: nuevoEstado ? '🎄 ¡Navidad Activada!' : '✨ Tema Clásico Restaurado',
+                text: nuevoEstado ? 'Se aplicó la temática navideña en la plataforma.' : 'Se ha restablecido la apariencia estándar.',
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end'
+            });
+        }
     } catch (e) {
-        console.error("No se pudo obtener el estado de Halloween del servidor", e);
+        console.error("Error al sincronizar Navidad con el servidor", e);
     }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    sincronizarTemasDesdeServidor();
 });
 
-// Opcional: Polling en tiempo real cada 4 segundos para que los celulares u otras pestañas cambien solos sin recargar
-setInterval(async () => {
-    try {
-        const res = await fetch('/api/config/halloween');
-        const data = await res.json();
-        
-        const estaActivoLocal = document.body.classList.contains('halloween-mode');
-        if (data.halloween !== estaActivoLocal) {
-            aplicarTemaHalloween(data.halloween);
-            actualizarBotonAdminHalloween(data.halloween);
-        }
-    } catch (e) {}
+setInterval(() => {
+    sincronizarTemasDesdeServidor();
 }, 4000);
