@@ -440,22 +440,24 @@ async function cargarTablaAdmin() {
             tabla.innerHTML = '<tr><td colspan="4" class="p-10 text-center text-gray-400">Inventario vacío.</td></tr>';
             return;
         }
+
         tabla.innerHTML = zapatos.map(z => `
-            <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
-                <td class="px-6 py-4 font-bold text-slate-700">${z.nombre}</td>
-                <td class="px-6 py-4 text-blue-600 font-black">$${z.precio}</td>
+            <tr class="border-b border-slate-800 hover:bg-slate-800/50 transition">
+                <td class="px-6 py-4 font-bold text-slate-100">${z.nombre}</td>
+                <td class="px-6 py-4 text-blue-400 font-black">$${z.precio}</td>
                 <td class="px-6 py-4">
-                    <span class="px-3 py-1 rounded-full text-[10px] font-bold ${z.activo ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold ${z.activo ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
                         ${z.activo ? 'ACTIVO' : 'INACTIVO'}
                     </span>
                 </td>
                 <td class="px-6 py-4 flex gap-2 justify-end">
-                    <button onclick="cambiarEstado(${z.id}, ${z.activo})" class="p-2 hover:bg-slate-200 rounded-lg transition cursor-pointer"><i data-lucide="${z.activo ? 'eye-off' : 'eye'}" class="w-5 h-5 text-slate-500"></i></button>
-                    <button onclick="eliminarPermanente(${z.id})" class="p-2 hover:bg-rose-100 rounded-lg transition cursor-pointer"><i data-lucide="trash-2" class="w-5 h-5 text-rose-500"></i></button>
-                    <button onclick="prepararEdicion('${z.id}', '${z.nombre}', ${z.precio}, '${z.categoria}', '${z.img}', ${z.stock})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                    <button onclick="cambiarEstado(${z.id}, ${z.activo})" class="p-2 hover:bg-slate-700 rounded-lg transition cursor-pointer"><i data-lucide="${z.activo ? 'eye-off' : 'eye'}" class="w-5 h-5 text-slate-300"></i></button>
+                    <button onclick="eliminarPermanente(${z.id})" class="p-2 hover:bg-rose-950/60 rounded-lg transition cursor-pointer"><i data-lucide="trash-2" class="w-5 h-5 text-rose-400"></i></button>
+                    <button onclick="prepararEdicion('${z.id}', '${z.nombre}', ${z.precio}, '${z.categoria}', '${z.img}', ${z.stock})" class="p-2 text-blue-400 hover:bg-blue-950/60 rounded-lg transition cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                 </td>
             </tr>
         `).join('');
+
         if (window.lucide) lucide.createIcons();
     } catch (e) { console.error(e); }
 }
@@ -1013,24 +1015,30 @@ if (formLogin) {
 
 
 ///botones
+
 const btnTabLogin = document.getElementById('btnTabLogin');
 const btnTabRegistro = document.getElementById('btnTabRegistro');
+
 if (btnTabLogin && btnTabRegistro) {
     btnTabLogin.addEventListener('click', () => {
         if (formLogin) formLogin.classList.remove('hidden');
         if (formRegistro) formRegistro.classList.add('hidden');
-        btnTabLogin.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
-        btnTabRegistro.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
-        btnTabRegistro.classList.add('text-gray-500');
+        btnTabLogin.classList.add('bg-blue-600', 'text-white', 'shadow-lg');
+        btnTabLogin.classList.remove('text-slate-400', 'bg-transparent');
+        btnTabRegistro.classList.remove('bg-blue-600', 'text-white', 'shadow-lg');
+        btnTabRegistro.classList.add('text-slate-400', 'bg-transparent');
     });
+
     btnTabRegistro.addEventListener('click', () => {
         if (formRegistro) formRegistro.classList.remove('hidden');
         if (formLogin) formLogin.classList.add('hidden');
-        btnTabRegistro.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
-        btnTabLogin.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
-        btnTabLogin.classList.add('text-gray-500');
+        btnTabRegistro.classList.add('bg-blue-600', 'text-white', 'shadow-lg');
+        btnTabRegistro.classList.remove('text-slate-400', 'bg-transparent');
+        btnTabLogin.classList.remove('bg-blue-600', 'text-white', 'shadow-lg');
+        btnTabLogin.classList.add('text-slate-400', 'bg-transparent');
     });
 }
+
 
 function verificarEstadoSesion() {
     const raw = localStorage.getItem('usuario_logueado');

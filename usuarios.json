@@ -24,11 +24,11 @@
     "verificado": true,
     "codigoVerificacion": null,
     "mfaHabilitado": true,
-    "codigoMFA": null,
-    "mfaExpiraEn": null,
+    "codigoMFA": "424721",
+    "mfaExpiraEn": 1796017721540,
     "intentosFallidos": 0,
     "bloqueadoHasta": null,
-    "ultimoAcceso": 1795997951932
+    "ultimoAcceso": 1796015686764
   },
   {
     "id": 1795921083778,
@@ -43,7 +43,7 @@
     "mfaExpiraEn": null,
     "intentosFallidos": 0,
     "bloqueadoHasta": null,
-    "ultimoAcceso": 1795998583822
+    "ultimoAcceso": 1796026635139
   },
   {
     "id": 1795922628123,
@@ -104,5 +104,20 @@
     "intentosFallidos": 0,
     "bloqueadoHasta": null,
     "ultimoAcceso": 1795985938699
+  },
+  {
+    "id": 1796016011029,
+    "nombre": "Institucional Carlos",
+    "email": "lc181080314@iztapalapa.tecnm.mx",
+    "password": "5d3ac462e20f1ddd74498c38b5b6f00f:de1960d2f6fe0d189f0a7c9bd6a67093c9b638554e1744794fd95457b8510d8d0b23994e65fb9913e3c12f15e5b39f043546daff587c4efd084e95058b075b2f",
+    "rol": "cliente",
+    "verificado": true,
+    "codigoVerificacion": null,
+    "mfaHabilitado": true,
+    "codigoMFA": null,
+    "mfaExpiraEn": null,
+    "intentosFallidos": 0,
+    "bloqueadoHasta": null,
+    "ultimoAcceso": null
   }
 ]
